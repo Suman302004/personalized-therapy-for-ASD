@@ -1,0 +1,26 @@
+# run_pdf_test.py
+# Run this from:  D:\personalized-therapy-for-ASD\src
+# Command: python run_pdf_test.py
+
+from pdf_report import generate_pdf_report
+
+def main():
+    child_id = 1
+
+    # Path to therapy plan JSON (relative to project root)
+    therapy_plan_path = "../data/therapy_plan_child1.json"
+
+    # Where to save PDF (one level above src)
+    output_pdf_path = "../therapy_plan_full.pdf"
+
+    print("\nGenerating full therapy plan PDF...")
+    generate_pdf_report(
+        child_id=child_id,
+        therapy_plan_path=therapy_plan_path,
+        out_pdf_path=output_pdf_path
+    )
+
+    print(f"\n✔ PDF generated successfully: {output_pdf_path}\n")
+
+if __name__ == "__main__":
+    main()
